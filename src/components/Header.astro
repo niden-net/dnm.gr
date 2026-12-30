@@ -1,8 +1,7 @@
 ---
-import { menuBelow } from '../data/categories';
 import type { Language } from '../data/language';
 import { text } from '../data/text';
-import Submenu from './Submenu.astro';
+import MenuItems from './MenuItems.astro';
 
 interface Props {
     lang: Language;
@@ -11,59 +10,29 @@ interface Props {
 const { lang } = Astro.props;
 ---
 
-<div id="header" class="header" data-fixed-top="true">
+<header class="header">
     <div class="container">
         <div class="header-container justify-content-between">
-            <button
-                type="button"
-                class="navbar-toggle collapsed"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbar-collapse"
-            >
+            <button type="button" class="navbar-toggle" popovertarget="menu" aria-label="Menu">
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
             <div class="header-logo">
                 <a href={`/${lang}/`}>
-                    <img
-                        src="/assets/img/logo-2f.webp"
-                        data-at2x="/assets/img/logo-342x197.webp"
-                        title="DNM"
-                        alt="DNM"
-                    />
+                    <img src="/assets/img/logo-2f.webp" title="DNM" alt="DNM" />
                 </a>
             </div>
             <div class="header-nav">
-                <div class="collapse navbar-collapse" id="navbar-collapse">
-                    <ul class="nav justify-content-end">
-                        <li class="nav-item active">
-                            <a class="nav-link" href={`/${lang}/`}>{text.home[lang]}</a>
-                        </li>
-                        {
-                            /* The theme needs one item for small screens and one for large screens. */
-                            menuBelow().map((category) => (
-                                <>
-                                    <li class="nav-item dropdown dropdown-mobile">
-                                        <Submenu lang={lang} category={category} />
-                                    </li>
-                                    <li class="dropdown-hover-all dropdown-desktop">
-                                        <div class="dropdown">
-                                            <Submenu lang={lang} category={category} />
-                                        </div>
-                                    </li>
-                                </>
-                            ))
-                        }
-                        <li class="nav-item active">
-                            <a class="nav-link" href={`/${lang}/velcro/`}>{text.velcro[lang]}</a>
-                        </li>
-                        <li class="nav-item active">
-                            <a class="nav-link" href={`/${lang}/contact/`}>{text.contact[lang]}</a>
-                        </li>
+                <nav id="menu" popover>
+                    <ul class="nav">
+                        <li><a href={`/${lang}/`}>{text.home[lang]}</a></li>
+                        <MenuItems lang={lang} />
+                        <li><a href={`/${lang}/velcro/`}>{text.velcro[lang]}</a></li>
+                        <li><a href={`/${lang}/contact/`}>{text.contact[lang]}</a></li>
                     </ul>
-                </div>
+                </nav>
             </div>
         </div>
     </div>
-</div>
+</header>

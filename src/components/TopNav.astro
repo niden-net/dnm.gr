@@ -22,16 +22,16 @@ const flags = {
                 <li><a href="mailto:info@dnm.gr">info@dnm.gr</a></li>
             </ul>
             <ul class="nav navbar-nav navbar-end">
-                <li class="dropdown dropdown-hover">
-                    <a href={`/${lang}/${path}`} data-bs-toggle="dropdown">
+                <li class="has-submenu">
+                    <a href={`/${lang}/${path}`} aria-expanded="false">
                         <img src={flags[lang].image} class="flag-img" alt="" />
                         {flags[lang].name} <b class="caret"></b>
                     </a>
-                    <ul class="dropdown-menu">
+                    <ul class="submenu">
                         {
                             languages.toReversed().map((language) => (
                                 <li>
-                                    <a href={`/${language}/${path}`} class="dropdown-item">
+                                    <a href={`/${language}/${path}`}>
                                         <img src={flags[language].image} class="flag-img" alt="" />
                                         {flags[language].name}
                                     </a>

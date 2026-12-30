@@ -1,0 +1,32 @@
+---
+import { menuBelow } from '../data/categories';
+import type { Language } from '../data/language';
+
+interface Props {
+    lang: Language;
+    /* Show the items below this category. Without it, show the top items. */
+    parent?: string;
+}
+
+const { lang, parent } = Astro.props;
+---
+
+{
+    menuBelow(parent).map(({ id, menu }) =>
+        menuBelow(id).length > 0 ? (
+            <li class="has-submenu">
+                <a href={`/${lang}/${id}/`} aria-expanded="false">
+                    {menu[lang]}
+                    {parent ? <i class="fa fa-fw fa-angle-right text-muted" /> : <b class="caret" />}
+                </a>
+                <ul class="submenu">
+                    <Astro.self lang={lang} parent={id} />
+                </ul>
+            </li>
+        ) : (
+            <li>
+                <a href={`/${lang}/${id}/`}>{menu[lang]}</a>
+            </li>
+        ),
+    )
+}

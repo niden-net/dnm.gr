@@ -6,6 +6,7 @@ import TopNav from '../components/TopNav.astro';
 import { homeDescription } from '../data/descriptions';
 import { languages, type Language } from '../data/language';
 import '../styles/site.css';
+import '../styles/menu.css';
 
 interface Props {
     lang: Language;
@@ -43,14 +44,12 @@ const url = (language: Language) => new URL(`/${language}/${path}`, Astro.site);
         {import.meta.env.PROD && <Analytics />}
     </head>
     <body>
-        <div id="page-container" class="fade show">
+        <div id="page-container">
             <TopNav lang={lang} path={path} />
             <Header lang={lang} />
             <slot />
             <Footer lang={lang} />
         </div>
-        <script is:inline src="/assets/js/e-commerce/vendor.min.js"></script>
-        <script is:inline src="/assets/js/e-commerce/app.min.js"></script>
-        <script is:inline src="/assets/js/js.js"></script>
+        <script src="../scripts/menu.ts"></script>
     </body>
 </html>
