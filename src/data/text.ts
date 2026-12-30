@@ -58,7 +58,7 @@ export const text = {
         en: 'Copyright © DNM 2014-Present',
     },
     products: {
-        el: 'προιόντα',
+        el: 'προϊόντα',
         en: 'products',
     },
 } satisfies Record<string, Translated>;
