@@ -2,9 +2,8 @@ name: CI
 
 on:
   push:
-    # At the release, change `astro` to `master`.
     branches:
-      - astro
+      - master
   pull_request:
 
 # The publish step pushes the built site to another branch.
