@@ -125,7 +125,7 @@ export const categories: Category[] = [
     {
         id: 'zippers-tape',
         parent: 'zippers',
-        menu: { el: 'ΤΑΙΝΕΙΕΣ', en: 'TAPES' },
+        menu: { el: 'ΤΑΙΝΙΕΣ', en: 'TAPES' },
         title: { el: 'Φερμουάρ Ταινίες', en: 'Zippers Tape' },
     },
     {

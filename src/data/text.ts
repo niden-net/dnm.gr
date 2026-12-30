@@ -27,7 +27,7 @@ export const text = {
     },
     intro3: {
         el: 'Γνωρίστε λοιπόν κι εσείς την μεγάλη γκάμα προϊόντων DNM, μάθετε τις ασυναγώνιστες τιμές και δείτε μόνοι σας τη διαφορά στον κώδικα επικοινωνίας και στους χρόνους.',
-        en: 'Get to know the grate range of DNM products, the irresistible prices and find out for yourselves the difference in the communication code and deadlines.',
+        en: 'Get to know the great range of DNM products, the irresistible prices and find out for yourselves the difference in the communication code and deadlines.',
     },
     street: {
         el: '17ης Νοεμβρίου 81',
