@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    # At the release, change `astro` to `master`.
+    branches:
+      - astro
+  pull_request:
+
+# The publish step pushes the built site to another branch.
+permissions:
+  contents: write
+
+# Two runs must not publish at the same time: a run waits for the one before it.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # The branch that Cloudflare Pages serves. It has only the built site.
+  DEPLOY_BRANCH: production
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Publish to the deploy branch
+        if: github.event_name == 'push'
+        run: |
+          git config user.name niden
+          git config user.email nikos@niden.net
+
+          # Outside the checkout, because `rsync --delete` removes files there.
+          DEPLOY_DIR="${RUNNER_TEMP}/deploy"
+
+          if git ls-remote --exit-code --heads origin "${DEPLOY_BRANCH}" > /dev/null 2>&1; then
+              git fetch --no-tags --prune --depth=1 \
+                  origin "+refs/heads/${DEPLOY_BRANCH}:refs/remotes/origin/${DEPLOY_BRANCH}"
+              git worktree add "${DEPLOY_DIR}" "origin/${DEPLOY_BRANCH}"
+          else
+              echo "${DEPLOY_BRANCH} does not exist yet; starting it"
+              git worktree add --detach "${DEPLOY_DIR}"
+              git -C "${DEPLOY_DIR}" checkout --orphan "${DEPLOY_BRANCH}"
+              git -C "${DEPLOY_DIR}" rm -rf --quiet .
+          fi
+
+          rsync -a --delete --exclude .git dist/ "${DEPLOY_DIR}/"
+          git -C "${DEPLOY_DIR}" add -A
+          git -C "${DEPLOY_DIR}" commit -m "Deployed ${GITHUB_SHA::7}" || echo "No changes to deploy"
+          git -C "${DEPLOY_DIR}" push origin "HEAD:refs/heads/${DEPLOY_BRANCH}"
