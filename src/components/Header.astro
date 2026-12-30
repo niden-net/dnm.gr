@@ -1,13 +1,16 @@
 ---
-import type { Language } from '../data/language';
+import { languages, type Language } from '../data/language';
 import { text } from '../data/text';
+import LanguageLink from './LanguageLink.astro';
 import MenuItems from './MenuItems.astro';
 
 interface Props {
     lang: Language;
+    path: string;
 }
 
-const { lang } = Astro.props;
+const { lang, path } = Astro.props;
+const otherLanguages = languages.filter((language) => language !== lang);
 ---
 
 <header class="header">
@@ -30,6 +33,14 @@ const { lang } = Astro.props;
                         <MenuItems lang={lang} />
                         <li><a href={`/${lang}/velcro/`}>{text.velcro[lang]}</a></li>
                         <li><a href={`/${lang}/contact/`}>{text.contact[lang]}</a></li>
+                        {
+                            /* Phones do not show the top bar with the languages. */
+                            otherLanguages.map((language) => (
+                                <li class="d-md-none">
+                                    <LanguageLink language={language} path={path} />
+                                </li>
+                            ))
+                        }
                     </ul>
                 </nav>
             </div>

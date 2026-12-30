@@ -37,7 +37,7 @@ const title = `${data.name[lang]} - ${categoryTitle}`;
                     {
                         path.map(({ id, title }, index) => (
                             <>
-                                {index > 0 && <i class="fa fa-fw fa-angle-right text-muted"></i>}
+                                {index > 0 && <i class="chevron text-muted"></i>}
                                 <a href={`/${lang}/${id}/`} class="badge bg-warning">{title[lang]}</a>
                             </>
                         ))

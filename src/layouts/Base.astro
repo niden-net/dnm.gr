@@ -46,7 +46,7 @@ const url = (language: Language) => new URL(`/${language}/${path}`, Astro.site);
     <body>
         <div id="page-container">
             <TopNav lang={lang} path={path} />
-            <Header lang={lang} />
+            <Header lang={lang} path={path} />
             <slot />
             <Footer lang={lang} />
         </div>

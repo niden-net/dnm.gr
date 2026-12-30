@@ -1,0 +1,17 @@
+---
+import { flags, type Language } from '../data/language';
+
+interface Props {
+    language: Language;
+    /* The URL of the page without its language. */
+    path: string;
+}
+
+const { language, path } = Astro.props;
+const { image, name } = flags[language];
+---
+
+<a href={`/${language}/${path}`} hreflang={language}>
+    <img src={image} class="flag-img" alt="" />
+    {name}
+</a>

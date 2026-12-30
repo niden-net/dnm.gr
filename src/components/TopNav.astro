@@ -1,5 +1,6 @@
 ---
-import { languages, type Language } from '../data/language';
+import { flags, languages, type Language } from '../data/language';
+import LanguageLink from './LanguageLink.astro';
 
 interface Props {
     lang: Language;
@@ -7,10 +8,6 @@ interface Props {
 }
 
 const { lang, path } = Astro.props;
-const flags = {
-    el: { image: '/assets/img/flag/flag-greek.png', name: 'Ελληνικά' },
-    en: { image: '/assets/img/flag/flag-english.png', name: 'English' },
-};
 ---
 
 <div id="top-nav" class="top-nav">
@@ -31,10 +28,7 @@ const flags = {
                         {
                             languages.toReversed().map((language) => (
                                 <li>
-                                    <a href={`/${language}/${path}`}>
-                                        <img src={flags[language].image} class="flag-img" alt="" />
-                                        {flags[language].name}
-                                    </a>
+                                    <LanguageLink language={language} path={path} />
                                 </li>
                             ))
                         }

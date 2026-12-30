@@ -26,6 +26,21 @@
   color: #030303 !important;
 }
 
+.header-nav .flag-img {
+  height: 12px;
+  margin-right: 10px;
+}
+
+.chevron {
+  display: inline-block;
+  width: .5em;
+  height: .5em;
+  margin: 0 .45em .1em .3em;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  rotate: 45deg;
+}
+
 /* The button opens the menu on small screens. On large screens, the menu is always visible. */
 #menu {
   margin: 0;
