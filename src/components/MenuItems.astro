@@ -17,7 +17,7 @@ const { lang, parent } = Astro.props;
             <li class="has-submenu">
                 <a href={`/${lang}/${id}/`} aria-expanded="false">
                     {menu[lang]}
-                    {parent ? <i class="chevron text-muted" /> : <b class="caret" />}
+                    {parent ? <i class="chevron" /> : <b class="caret" />}
                 </a>
                 <ul class="submenu">
                     <Astro.self lang={lang} parent={id} />

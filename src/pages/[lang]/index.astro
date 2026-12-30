@@ -9,26 +9,10 @@ const { lang } = Astro.params;
 ---
 
 <Base lang={lang} path="">
-    <div id="content" class="section-container">
-        <div class="container">
-            <div class="row gx-2">
-                <div class="promotion">
-                    <div class="promotion-image">
-                        <img src="/assets/img/Home_banner.webp" alt="" class="img-fluid" />
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="container">
-            <div class="row gx-2">
-                {text.intro1[lang]}
-                <br />
-                <br />
-                {text.intro2[lang]}
-                <br />
-                <br />
-                {text.intro3[lang]}
-            </div>
-        </div>
+    <div class="home">
+        <img src="/assets/img/Home_banner.webp" alt="" class="banner" />
+        <p>{text.intro1[lang]}</p>
+        <p>{text.intro2[lang]}</p>
+        <p>{text.intro3[lang]}</p>
     </div>
 </Base>

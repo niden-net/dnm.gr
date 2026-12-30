@@ -15,35 +15,25 @@ const otherLanguages = languages.filter((language) => language !== lang);
 
 <header class="header">
     <div class="container">
-        <div class="header-container justify-content-between">
-            <button type="button" class="navbar-toggle" popovertarget="menu" aria-label="Menu">
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-            </button>
-            <div class="header-logo">
-                <a href={`/${lang}/`}>
-                    <img src="/assets/img/logo-2f.webp" title="DNM" alt="DNM" />
-                </a>
-            </div>
-            <div class="header-nav">
-                <nav id="menu" popover>
-                    <ul class="nav">
-                        <li><a href={`/${lang}/`}>{text.home[lang]}</a></li>
-                        <MenuItems lang={lang} />
-                        <li><a href={`/${lang}/velcro/`}>{text.velcro[lang]}</a></li>
-                        <li><a href={`/${lang}/contact/`}>{text.contact[lang]}</a></li>
-                        {
-                            /* Phones do not show the top bar with the languages. */
-                            otherLanguages.map((language) => (
-                                <li class="d-md-none">
-                                    <LanguageLink language={language} path={path} />
-                                </li>
-                            ))
-                        }
-                    </ul>
-                </nav>
-            </div>
-        </div>
+        <button type="button" class="menu-button" popovertarget="menu" aria-label="Menu"></button>
+        <a href={`/${lang}/`} class="logo">
+            <img src="/assets/img/logo-2f.webp" title="DNM" alt="DNM" />
+        </a>
+        <nav id="menu" popover>
+            <ul>
+                <li><a href={`/${lang}/`}>{text.home[lang]}</a></li>
+                <MenuItems lang={lang} />
+                <li><a href={`/${lang}/velcro/`}>{text.velcro[lang]}</a></li>
+                <li><a href={`/${lang}/contact/`}>{text.contact[lang]}</a></li>
+                {
+                    /* Phones do not show the top bar with the languages. */
+                    otherLanguages.map((language) => (
+                        <li class="language">
+                            <LanguageLink language={language} path={path} />
+                        </li>
+                    ))
+                }
+            </ul>
+        </nav>
     </div>
 </header>

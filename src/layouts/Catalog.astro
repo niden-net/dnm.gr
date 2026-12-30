@@ -14,23 +14,15 @@ const { lang, path, title, description } = Astro.props;
 ---
 
 <Base lang={lang} path={path} title={title} description={description}>
-    <div id="search-results" class="section-container">
-        <div class="container">
-            <div class="search-container">
-                <button type="button" class="d-lg-none search-nav" popovertarget="side-menu" aria-label="Menu">
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <div class="search-sidebar" id="side-menu" popover>
-                    <ul class="search-category-list">
-                        <SideMenuItems lang={lang} />
-                    </ul>
-                </div>
-                <div class="search-content">
-                    <slot />
-                </div>
-            </div>
+    <div class="catalog">
+        <button type="button" class="menu-button" popovertarget="side-menu" aria-label="Menu"></button>
+        <nav id="side-menu" popover>
+            <ul>
+                <SideMenuItems lang={lang} />
+            </ul>
+        </nav>
+        <div class="catalog-content">
+            <slot />
         </div>
     </div>
 </Base>

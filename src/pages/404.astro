@@ -3,24 +3,31 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base lang="el" path="" title="404">
-    <div class="section-container text-center">
+    <div class="not-found">
         <h1>404</h1>
         <p><strong>Η σελίδα δε βρέθηκε - Page not found :(</strong></p>
         <p>
             Η σελίδα που ζητήσατε δε βρέθηκε. Παρακαλούμε χρησιμοποιήστε το μενού πλοήγησης για να μεταβείτε σε μια
             άλλη σελίδα.
-            <br />
-            <br />
-            The requested page could not be found. Please use the navigation menu to navigate to another page.
         </p>
+        <p>The requested page could not be found. Please use the navigation menu to navigate to another page.</p>
     </div>
 </Base>
 
 <style>
+    .not-found {
+        text-align: center;
+    }
+
     h1 {
         margin: 30px 0;
         font-size: 4em;
+        font-weight: normal;
         line-height: 1;
         letter-spacing: -1px;
+    }
+
+    p {
+        margin-bottom: 20px;
     }
 </style>

@@ -1,3 +1,135 @@
+/* Top bar */
+.top-nav {
+  display: none;
+  position: relative;
+  z-index: 3;
+  background: #101315;
+
+  @media (width >= 768px) {
+    display: block;
+  }
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .links {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li > a {
+      display: block;
+      padding: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 20px;
+      transition: color .1s;
+
+      &:hover {
+        color: #ffffff;
+      }
+    }
+  }
+}
+
+/* The header stays on the screen. The page does not move when the header becomes smaller. */
+.header {
+  --full-height: 60px;
+  --height: var(--full-height);
+
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin-bottom: calc(var(--full-height) - var(--height));
+  background: #d38d14 url(/assets/img/header.webp) top center / cover;
+  box-shadow: 0 0 16px rgb(0 0 0 / 15%);
+  transition: margin-bottom .2s ease-in;
+
+  @media (width >= 768px) {
+    --full-height: 80px;
+
+    &.compact {
+      --height: 76px;
+    }
+  }
+
+  @media (width >= 992px) {
+    --full-height: 120px;
+  }
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .logo {
+    @media (width < 768px) {
+      margin-inline: auto;
+    }
+
+    img {
+      display: block;
+      max-width: 400px;
+      max-height: var(--height);
+      transition: max-height .2s ease-in;
+    }
+  }
+}
+
+/* The three lines of the button are a picture that CSS draws. */
+.menu-button {
+  width: 52px;
+  height: 60px;
+  padding: 0;
+  background: repeating-linear-gradient(#20252a 0 2px, transparent 0 6px) center / 22px 14px no-repeat;
+  border: none;
+  cursor: pointer;
+
+  .header & {
+    margin-left: -15px;
+    border-right: 1px solid var(--border);
+
+    @media (width >= 768px) {
+      display: none;
+    }
+  }
+
+  .catalog & {
+    display: block;
+
+    @media (width >= 992px) {
+      display: none;
+    }
+  }
+}
+
+.flag {
+  height: 12px;
+  margin-right: 10px;
+}
+
+.caret {
+  display: inline-block;
+  margin-left: 2px;
+  vertical-align: middle;
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+  border-bottom: none;
+}
+
+.chevron {
+  display: inline-block;
+  width: .5em;
+  height: .5em;
+  margin: 0 .45em .1em .3em;
+  border: solid var(--muted);
+  border-width: 2px 2px 0 0;
+  rotate: 45deg;
+}
+
 .has-submenu {
   position: relative;
 }
@@ -7,38 +139,18 @@
   padding: 0 15px;
   list-style: none;
   background: #ffffff;
-  border-top: 3px solid #030303;
+  border-top: 3px solid var(--black);
 
   li + li {
-    border-top: 1px solid #030303;
+    border-top: 1px solid var(--black);
   }
 
   a {
     display: block;
     padding: 12px 0;
-    color: #030303;
-    text-decoration: none;
+    color: var(--black);
     white-space: nowrap;
   }
-}
-
-.header-nav .nav > li > a {
-  color: #030303 !important;
-}
-
-.header-nav .flag-img {
-  height: 12px;
-  margin-right: 10px;
-}
-
-.chevron {
-  display: inline-block;
-  width: .5em;
-  height: .5em;
-  margin: 0 .45em .1em .3em;
-  border: solid currentColor;
-  border-width: 2px 2px 0 0;
-  rotate: 45deg;
 }
 
 /* The button opens the menu on small screens. On large screens, the menu is always visible. */
@@ -47,40 +159,69 @@
   padding: 0;
   border: none;
 
-  @media (max-width: 767.98px) {
+  > ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  > ul > li > a {
+    display: block;
+    color: var(--black);
+  }
+
+  @media (width < 768px) {
     inset: 60px 0 auto;
     width: 100%;
     max-height: calc(100dvh - 60px);
     background: #ffffff;
 
-    .nav {
-      display: block;
-    }
-
-    .nav > li + li {
+    > ul > li + li {
       border-top: 1px solid #dee2e6;
     }
 
-    .nav > li > a {
+    > ul > li > a {
       padding: 10px 15px;
-      font-size: 13px;
       line-height: 30px;
     }
   }
 
-  @media (min-width: 768px) {
+  @media (width >= 768px) {
     display: block;
     position: static;
     overflow: visible;
+    margin-top: auto;
     background: none;
+
+    > ul {
+      display: flex;
+    }
+
+    > ul > li > a {
+      padding: 20px 10px;
+      font-size: 12px;
+      line-height: 40px;
+    }
+
+    .language {
+      display: none;
+    }
+  }
+
+  @media (width >= 992px) {
+    > ul > li > a {
+      padding: 10px 16px;
+      font-size: 14px;
+      line-height: 56px;
+    }
   }
 }
 
 /* Small screens: a submenu opens below its item. */
-@media (max-width: 767.98px) {
+@media (width < 768px) {
   .submenu {
     display: none;
-    border-bottom: 3px solid #030303;
+    border-bottom: 3px solid var(--black);
   }
 
   [aria-expanded="true"] + .submenu {
@@ -89,7 +230,7 @@
 }
 
 /* Large screens: a submenu opens over the page. */
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .submenu {
     position: absolute;
     top: 100%;
@@ -106,20 +247,20 @@
       left: 100%;
 
       /* There is no space on the right. */
-      @media (max-width: 1499.98px) {
+      @media (width < 1500px) {
         left: auto;
         right: 100%;
       }
     }
   }
 
-  .header .nav > li > .submenu::before {
+  #menu > ul > li > .submenu::before {
     content: "";
     position: absolute;
     bottom: 100%;
     left: 40px;
     border: 7px solid transparent;
-    border-bottom-color: #030303;
+    border-bottom-color: var(--black);
   }
 
   .top-nav .submenu {
@@ -152,20 +293,21 @@ body {
 }
 
 /* The side menu comes in from the left on small screens. On large screens, it is always visible. */
-.search-container .search-sidebar {
+#side-menu {
   margin: 0;
+  padding: 15px;
+  background: #ffffff;
+  border: 1px solid var(--border);
 
-  @media (max-width: 991.98px) {
+  @media (width < 992px) {
     inset: 0 auto 0 0;
     height: 100%;
-    border-radius: 0;
     overscroll-behavior: contain;
     pointer-events: auto;
     translate: -100%;
     transition: translate .3s, display .3s allow-discrete, overlay .3s allow-discrete;
 
     &:popover-open {
-      display: block;
       translate: 0;
 
       @starting-style {
@@ -178,10 +320,36 @@ body {
     }
   }
 
-  @media (min-width: 992px) {
+  @media (width >= 992px) {
     display: block;
     position: static;
-    height: auto;
-    background: #ffffff;
+    width: 25%;
+    border-radius: 6px;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0 0 0 2rem;
+    list-style: none;
+  }
+
+  > ul {
+    padding: 0;
+  }
+
+  > ul > li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  > ul > li > a {
+    display: block;
+    padding: 8px 0;
+    color: rgb(32 37 42 / 50%);
+    font-weight: 600;
+    line-height: 20px;
+
+    &:hover {
+      color: #20252a;
+    }
   }
 }

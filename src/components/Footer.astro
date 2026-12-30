@@ -10,11 +10,9 @@ const { lang } = Astro.props;
 const address = [text.street, text.zip, text.city, text.country, text.phone, text.fax];
 ---
 
-<div id="footer-copyright" class="footer-copyright">
+<footer>
     <div class="container">
-        <div class="copyright">
-            {address.map((part) => part[lang]).join(', ')}, E: <a href="mailto:info@dnm.gr">info@dnm.gr</a>
-            {`| ${text.copyright[lang]}`}
-        </div>
+        {address.map((part) => part[lang]).join(', ')}, E: <a href="mailto:info@dnm.gr">info@dnm.gr</a>
+        {`| ${text.copyright[lang]}`}
     </div>
-</div>
+</footer>

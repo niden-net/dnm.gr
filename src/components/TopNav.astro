@@ -10,31 +10,29 @@ interface Props {
 const { lang, path } = Astro.props;
 ---
 
-<div id="top-nav" class="top-nav">
+<div class="top-nav">
     <div class="container">
-        <div class="collapse navbar-collapse">
-            <ul class="nav navbar-nav">
-                <li><a href="#">Τ: 2310 935176</a></li>
-                <li><a href="#">F: 2310 905132</a></li>
-                <li><a href="mailto:info@dnm.gr">info@dnm.gr</a></li>
-            </ul>
-            <ul class="nav navbar-nav navbar-end">
-                <li class="has-submenu">
-                    <a href={`/${lang}/${path}`} aria-expanded="false">
-                        <img src={flags[lang].image} class="flag-img" alt="" />
-                        {flags[lang].name} <b class="caret"></b>
-                    </a>
-                    <ul class="submenu">
-                        {
-                            languages.toReversed().map((language) => (
-                                <li>
-                                    <LanguageLink language={language} path={path} />
-                                </li>
-                            ))
-                        }
-                    </ul>
-                </li>
-            </ul>
-        </div>
+        <ul class="links">
+            <li><a href="#">Τ: 2310 935176</a></li>
+            <li><a href="#">F: 2310 905132</a></li>
+            <li><a href="mailto:info@dnm.gr">info@dnm.gr</a></li>
+        </ul>
+        <ul class="links">
+            <li class="has-submenu">
+                <a href={`/${lang}/${path}`} aria-expanded="false">
+                    <img src={flags[lang].image} class="flag" alt="" />
+                    {flags[lang].name} <b class="caret"></b>
+                </a>
+                <ul class="submenu">
+                    {
+                        languages.toReversed().map((language) => (
+                            <li>
+                                <LanguageLink language={language} path={path} />
+                            </li>
+                        ))
+                    }
+                </ul>
+            </li>
+        </ul>
     </div>
 </div>

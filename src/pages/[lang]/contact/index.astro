@@ -13,30 +13,17 @@ const map =
 ---
 
 <Base lang={lang} path="contact/" title={text.contactTitle[lang]} description={description}>
-    <div id="product" class="section-container">
-        <div class="container">
-            <div class="row row-space-30">
-                <div class="col-md-8">
-                    <div class="ratio ratio-16x9 mb-15px">
-                        <iframe
-                            src={map}
-                            title="DNM"
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"
-                        ></iframe>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div><b>DNM</b></div>
-                    <p class="mb-15px">
-                        {address.map((line) => <>{line[lang]}<br /></>)}
-                    </p>
-                    <div><b>Email</b></div>
-                    <p class="mb-15px">
-                        <a href="mailto:info@dnm.gr" class="text-dark">info@dnm.gr</a>
-                    </p>
-                </div>
-            </div>
+    <div class="contact">
+        <iframe src={map} title="DNM" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div>
+            <b>DNM</b>
+            <p>
+                {address.map((line) => <>{line[lang]}<br /></>)}
+            </p>
+            <b>Email</b>
+            <p>
+                <a href="mailto:info@dnm.gr">info@dnm.gr</a>
+            </p>
         </div>
     </div>
 </Base>

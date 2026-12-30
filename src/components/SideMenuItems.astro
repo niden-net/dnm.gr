@@ -17,8 +17,7 @@ const products = await getProducts();
     menuBelow(parent).map(({ id, menu }) => (
         <li>
             <a href={`/${lang}/${id}/`}>
-                {menu[lang]}
-                <span class="pull-right">({products.filter((product) => isIn(product, id)).length})</span>
+                {menu[lang]} ({products.filter((product) => isIn(product, id)).length})
             </a>
             {menuBelow(id).length > 0 && (
                 <ul>

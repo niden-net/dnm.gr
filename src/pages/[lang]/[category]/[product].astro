@@ -30,51 +30,38 @@ const title = `${data.name[lang]} - ${categoryTitle}`;
     title={title}
     description={describeProduct(data.name[lang], categoryTitle, lang)}
 >
-    <div class="search-toolbar">
-        <div class="row">
-            <div class="col-lg-12">
-                <h4>
-                    {
-                        path.map(({ id, title }, index) => (
-                            <>
-                                {index > 0 && <i class="chevron text-muted"></i>}
-                                <a href={`/${lang}/${id}/`} class="badge bg-warning">{title[lang]}</a>
-                            </>
-                        ))
-                    }
-                </h4>
-            </div>
+    <div class="box toolbar">
+        <div class="badges">
+            {
+                path.map(({ id, title }, index) => (
+                    <>
+                        {index > 0 && <i class="chevron"></i>}
+                        <a href={`/${lang}/${id}/`} class="badge">{title[lang]}</a>
+                    </>
+                ))
+            }
         </div>
     </div>
-    <div class="search-item-container">
-        <div class="product">
-            <div class="product-detail">
-                <div class="product-image">
-                    <div class="product-main-image">
-                        <img
-                            src={data.image.src}
-                            width={data.image.width}
-                            height={data.image.height}
-                            alt={data.name[lang]}
-                            class="img-fluid"
-                        />
-                    </div>
-                </div>
-                <div class="product-info">
-                    <div class="product-info-header">
-                        <h1 class="product-title">{data.name[lang]}</h1>
-                        <div class="product-category">
-                            {
-                                path.map(({ id, title }) => (
-                                    <>
-                                        <a href={`/${lang}/${id}/`}>{title[lang]}</a>{' '}
-                                    </>
-                                ))
-                            }
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <div class="box product">
+        <div class="product-picture">
+            <img
+                src={data.image.src}
+                width={data.image.width}
+                height={data.image.height}
+                alt={data.name[lang]}
+            />
+        </div>
+        <div class="product-info">
+            <header>
+                <h1>{data.name[lang]}</h1>
+                {
+                    path.map(({ id, title }) => (
+                        <>
+                            <a href={`/${lang}/${id}/`}>{title[lang]}</a>{' '}
+                        </>
+                    ))
+                }
+            </header>
         </div>
     </div>
 </Catalog>

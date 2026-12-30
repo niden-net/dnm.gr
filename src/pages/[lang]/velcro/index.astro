@@ -11,15 +11,13 @@ const { lang } = Astro.params;
 ---
 
 <Catalog lang={lang} path="velcro/" title="Velcro" description={velcroDescription[lang]}>
-    <div class="search-item-container">
-        <div class="product">
-            {
-                [first, second].map(({ src, width, height }) => (
-                    <div class="product-detail">
-                        <img src={src} width={width} height={height} alt="Velcro" class="img-fluid" />
-                    </div>
-                ))
-            }
-        </div>
+    <div class="box velcro">
+        {
+            [first, second].map(({ src, width, height }) => (
+                <div>
+                    <img src={src} width={width} height={height} alt="Velcro" />
+                </div>
+            ))
+        }
     </div>
 </Catalog>

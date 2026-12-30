@@ -34,22 +34,18 @@ const url = (language: Language) => new URL(`/${language}/${path}`, Astro.site);
         <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" />
-        <link
-            rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Noticia+Text&family=Noto+Sans&display=swap"
-        />
-        <link rel="stylesheet" href="/assets/css/e-commerce/vendor.min.css" />
-        <link rel="stylesheet" href="/assets/css/e-commerce/app.min.css" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" />
         {import.meta.env.PROD && <Analytics />}
     </head>
     <body>
-        <div id="page-container">
-            <TopNav lang={lang} path={path} />
-            <Header lang={lang} path={path} />
-            <slot />
-            <Footer lang={lang} />
-        </div>
+        <TopNav lang={lang} path={path} />
+        <Header lang={lang} path={path} />
+        <main>
+            <div class="container">
+                <slot />
+            </div>
+        </main>
+        <Footer lang={lang} />
         <script src="../scripts/menu.ts"></script>
     </body>
 </html>
