@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { pathOf } from '../../../data/categories';
 import { describeProduct } from '../../../data/descriptions';
 import { languages } from '../../../data/language';
@@ -44,12 +45,7 @@ const title = `${data.name[lang]} - ${categoryTitle}`;
     </div>
     <div class="box product">
         <div class="product-picture">
-            <img
-                src={data.image.src}
-                width={data.image.width}
-                height={data.image.height}
-                alt={data.name[lang]}
-            />
+            <Image src={data.image} alt={data.name[lang]} priority />
         </div>
         <div class="product-info">
             <header>

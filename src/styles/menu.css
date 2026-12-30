@@ -72,6 +72,7 @@
 
     img {
       display: block;
+      width: auto;
       max-width: 400px;
       max-height: var(--height);
       transition: max-height .2s ease-in;

@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.webp';
 import { languages, type Language } from '../data/language';
 import { text } from '../data/text';
 import LanguageLink from './LanguageLink.astro';
@@ -17,7 +19,7 @@ const otherLanguages = languages.filter((language) => language !== lang);
     <div class="container">
         <button type="button" class="menu-button" popovertarget="menu" aria-label="Menu"></button>
         <a href={`/${lang}/`} class="logo">
-            <img src="/assets/img/logo-2f.webp" title="DNM" alt="DNM" />
+            <Image src={logo} title="DNM" alt="DNM" priority />
         </a>
         <nav id="menu" popover>
             <ul>

@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import banner from '../../assets/banner.webp';
 import { languages } from '../../data/language';
 import { text } from '../../data/text';
 import Base from '../../layouts/Base.astro';
@@ -10,7 +12,14 @@ const { lang } = Astro.params;
 
 <Base lang={lang} path="">
     <div class="home">
-        <img src="/assets/img/Home_banner.webp" alt="" class="banner" />
+        <Image
+            src={banner}
+            widths={[800, 1150, 1920]}
+            sizes="(min-width: 1200px) 1150px, calc(100vw - 20px)"
+            alt=""
+            class="banner"
+            priority
+        />
         <p>{text.intro1[lang]}</p>
         <p>{text.intro2[lang]}</p>
         <p>{text.intro3[lang]}</p>
