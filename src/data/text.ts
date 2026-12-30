@@ -17,10 +17,6 @@ export const text = {
         el: 'Επικοινωνία',
         en: 'Contact',
     },
-    description: {
-        el: 'Η εταιρία DNM ιδρύθηκε το 1986 από τον Δημήτριο Παπαγιάννη. Πολύ γρήγορα κατέκτησε ένα σημαντικό κομμάτι της αγοράς, αφού ξεχώρισε για τη ποιότητα κατασκευής και το ανθρώπινο πρόσωπο απέναντι σε πελάτες και προμηθευτές. Η εξέλιξη, η καινοτομία και το ανεξάντλητο μεράκι, κατέστησαν την DNM μια από τις πλέον αξιόπιστες εταιρίες [...]',
-        en: 'DNM Company was founded in 1986 by Dimitrios Papagiannis. Very soon it took over a major role in the market, since it stood out for its construction quality and its friendly approach against customers and suppliers. The evolution, innovation and inexhaustible passion made DNM one of the most reliable companies in its field.[...]',
-    },
     intro1: {
         el: 'Η εταιρία DNM ιδρύθηκε το 1986 από τον Δημήτριο Παπαγιάννη. Πολύ γρήγορα κατέκτησε ένα σημαντικό κομμάτι της αγοράς, αφού ξεχώρισε για τη ποιότητα κατασκευής και το ανθρώπινο πρόσωπο απέναντι σε πελάτες και προμηθευτές. Η εξέλιξη, η καινοτομία και το ανεξάντλητο μεράκι, κατέστησαν την DNM μια από τις πλέον αξιόπιστες εταιρίες του χώρου, που σε συνάρτηση με την αμιγώς ελληνική της ταυτότητα, αποτέλεσε και αποτελεί έναν από τους leaders στην εγχώρια παραγωγή φερμουάρ, καθώς και στην εμπορία αυτοδέτων ταινιών.',
         en: 'DNM Company was founded in 1986 by Dimitrios Papagiannis. Very soon it took over a major role in the market, since it stood out for its construction quality and its friendly approach against customers and suppliers. The evolution, innovation and inexhaustible passion made DNM one of the most reliable companies in its field. Combined with its authentic Greek identity it evolved in one of the leaders in the domestic zipper production, and self-ligating film marketing.',

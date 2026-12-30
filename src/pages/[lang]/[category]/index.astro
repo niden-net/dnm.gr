@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { categories, pathOf } from '../../../data/categories';
+import { describeCategory } from '../../../data/descriptions';
 import { languages } from '../../../data/language';
 import { getProducts, isIn, sectionOf } from '../../../data/products';
 import { text } from '../../../data/text';
@@ -24,7 +25,12 @@ const thumbnailWidth = ({ width, height }: ImageMetadata) =>
     Math.round(width * Math.min(95 / width, 100 / height));
 ---
 
-<Catalog lang={lang} path={`${category}/`} title={title[lang]}>
+<Catalog
+    lang={lang}
+    path={`${category}/`}
+    title={title[lang]}
+    description={describeCategory(title[lang], products.length, lang)}
+>
     <div class="search-toolbar">
         <div class="row">
             <div class="col-lg-10">

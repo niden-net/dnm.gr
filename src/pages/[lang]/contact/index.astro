@@ -7,11 +7,12 @@ export const getStaticPaths = () => languages.map((lang) => ({ params: { lang } 
 
 const { lang } = Astro.params;
 const address = [text.street, text.zip, text.city, text.country, text.phone, text.fax];
+const description = `DNM, ${address.map((line) => line[lang]).join(', ')}`;
 const map =
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1514.507413350346!2d22.99638866175574!3d40.60749651876688!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14a8389f1efe0f37%3A0xd36dd110de61bfc3!2zRE5NLCDOoC4gzqDOkc6gzpHOk86ZzpHOnc6dzpfOoyAmIM6jzpnOkSDOlS7OlS4sIM6SzpnOn86kzpXOp86dzpnOkSDOps6VzqHOnM6fzqXOkc6h!5e0!3m2!1sen!2sus!4v1687532111026!5m2!1sen!2sus';
 ---
 
-<Base lang={lang} path="contact/" title={text.contactTitle[lang]}>
+<Base lang={lang} path="contact/" title={text.contactTitle[lang]} description={description}>
     <div id="product" class="section-container">
         <div class="container">
             <div class="row row-space-30">

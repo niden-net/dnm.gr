@@ -7,12 +7,13 @@ interface Props {
     lang: Language;
     path: string;
     title: string;
+    description: string;
 }
 
-const { lang, path, title } = Astro.props;
+const { lang, path, title, description } = Astro.props;
 ---
 
-<Base lang={lang} path={path} title={title}>
+<Base lang={lang} path={path} title={title} description={description}>
     <div id="search-results" class="section-container">
         <div class="container">
             <div class="search-container">

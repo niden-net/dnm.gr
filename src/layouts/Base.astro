@@ -3,8 +3,8 @@ import Analytics from '../components/Analytics.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import TopNav from '../components/TopNav.astro';
+import { homeDescription } from '../data/descriptions';
 import { languages, type Language } from '../data/language';
-import { text } from '../data/text';
 import '../styles/site.css';
 
 interface Props {
@@ -13,9 +13,11 @@ interface Props {
     path: string;
     /* Without it, the page has the title of the site. */
     title?: string;
+    /* Without it, the page has the description of the home page. */
+    description?: string;
 }
 
-const { lang, path, title } = Astro.props;
+const { lang, path, title, description = homeDescription[lang] } = Astro.props;
 const url = (language: Language) => new URL(`/${language}/${path}`, Astro.site);
 ---
 
@@ -25,7 +27,7 @@ const url = (language: Language) => new URL(`/${language}/${path}`, Astro.site);
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{title ? `${title} | DNM` : 'DNM | Zip your mind'}</title>
-        <meta name="description" content={text.description[lang]} />
+        <meta name="description" content={description} />
         <link rel="canonical" href={url(lang)} />
         {languages.map((language) => <link rel="alternate" hreflang={language} href={url(language)} />)}
         <link rel="icon" type="image/png" href="/assets/img/favicon.png" />

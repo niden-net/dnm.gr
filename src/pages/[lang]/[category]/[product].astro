@@ -1,5 +1,6 @@
 ---
 import { pathOf } from '../../../data/categories';
+import { describeProduct } from '../../../data/descriptions';
 import { languages } from '../../../data/language';
 import { getProducts, sectionOf } from '../../../data/products';
 import Catalog from '../../../layouts/Catalog.astro';
@@ -19,10 +20,16 @@ const { lang, category } = Astro.params;
 const { id, data } = Astro.props.product;
 const path = pathOf(data.category);
 /* Some products have the same name, so the title also has the category. */
-const title = `${data.name[lang]} - ${path.at(-1)!.title[lang]}`;
+const categoryTitle = path.at(-1)!.title[lang];
+const title = `${data.name[lang]} - ${categoryTitle}`;
 ---
 
-<Catalog lang={lang} path={`${category}/${id}`} title={title}>
+<Catalog
+    lang={lang}
+    path={`${category}/${id}`}
+    title={title}
+    description={describeProduct(data.name[lang], categoryTitle, lang)}
+>
     <div class="search-toolbar">
         <div class="row">
             <div class="col-lg-12">
