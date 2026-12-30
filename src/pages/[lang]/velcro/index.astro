@@ -1,0 +1,24 @@
+---
+import first from '../../../assets/velcro/velcro_01.webp';
+import second from '../../../assets/velcro/velcro_02.webp';
+import { languages } from '../../../data/language';
+import Catalog from '../../../layouts/Catalog.astro';
+
+export const getStaticPaths = () => languages.map((lang) => ({ params: { lang } }));
+
+const { lang } = Astro.params;
+---
+
+<Catalog lang={lang} path="velcro/" title="Velcro">
+    <div class="search-item-container">
+        <div class="product">
+            {
+                [first, second].map(({ src, width, height }) => (
+                    <div class="product-detail">
+                        <img src={src} width={width} height={height} alt="Velcro" class="img-fluid" />
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</Catalog>

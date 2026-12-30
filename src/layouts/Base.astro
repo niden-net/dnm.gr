@@ -1,0 +1,54 @@
+---
+import Analytics from '../components/Analytics.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import TopNav from '../components/TopNav.astro';
+import { languages, type Language } from '../data/language';
+import { text } from '../data/text';
+import '../styles/site.css';
+
+interface Props {
+    lang: Language;
+    /* The URL of the page without its language, for example `contact/`. */
+    path: string;
+    /* Without it, the page has the title of the site. */
+    title?: string;
+}
+
+const { lang, path, title } = Astro.props;
+const url = (language: Language) => new URL(`/${language}/${path}`, Astro.site);
+---
+
+<!doctype html>
+<html lang={lang}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title ? `${title} | DNM` : 'DNM | Zip your mind'}</title>
+        <meta name="description" content={text.description[lang]} />
+        <link rel="canonical" href={url(lang)} />
+        {languages.map((language) => <link rel="alternate" hreflang={language} href={url(language)} />)}
+        <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Noticia+Text&family=Noto+Sans&display=swap"
+        />
+        <link rel="stylesheet" href="/assets/css/e-commerce/vendor.min.css" />
+        <link rel="stylesheet" href="/assets/css/e-commerce/app.min.css" />
+        {import.meta.env.PROD && <Analytics />}
+    </head>
+    <body>
+        <div id="page-container" class="fade show">
+            <TopNav lang={lang} path={path} />
+            <Header lang={lang} />
+            <slot />
+            <Footer lang={lang} />
+        </div>
+        <script is:inline src="/assets/js/e-commerce/vendor.min.js"></script>
+        <script is:inline src="/assets/js/e-commerce/app.min.js"></script>
+        <script is:inline src="/assets/js/js.js"></script>
+    </body>
+</html>

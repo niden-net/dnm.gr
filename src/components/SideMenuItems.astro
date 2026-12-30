@@ -1,0 +1,30 @@
+---
+import { menuBelow } from '../data/categories';
+import type { Language } from '../data/language';
+import { getProducts, isIn } from '../data/products';
+
+interface Props {
+    lang: Language;
+    /* Show the items below this category. Without it, show the top items. */
+    parent?: string;
+}
+
+const { lang, parent } = Astro.props;
+const products = await getProducts();
+---
+
+{
+    menuBelow(parent).map(({ id, menu }) => (
+        <li>
+            <a href={`/${lang}/${id}/`}>
+                {menu[lang]}
+                <span class="pull-right">({products.filter((product) => isIn(product, id)).length})</span>
+            </a>
+            {menuBelow(id).length > 0 && (
+                <ul>
+                    <Astro.self lang={lang} parent={id} />
+                </ul>
+            )}
+        </li>
+    ))
+}

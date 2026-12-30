@@ -1,0 +1,73 @@
+---
+import { pathOf } from '../../../data/categories';
+import { languages } from '../../../data/language';
+import { getProducts, sectionOf } from '../../../data/products';
+import Catalog from '../../../layouts/Catalog.astro';
+
+export const getStaticPaths = async () => {
+    const products = await getProducts();
+
+    return languages.flatMap((lang) =>
+        products.map((product) => ({
+            params: { lang, category: sectionOf(product), product: product.id },
+            props: { product },
+        })),
+    );
+};
+
+const { lang, category } = Astro.params;
+const { id, data } = Astro.props.product;
+const path = pathOf(data.category);
+/* Some products have the same name, so the title also has the category. */
+const title = `${data.name[lang]} - ${path.at(-1)!.title[lang]}`;
+---
+
+<Catalog lang={lang} path={`${category}/${id}`} title={title}>
+    <div class="search-toolbar">
+        <div class="row">
+            <div class="col-lg-12">
+                <h4>
+                    {
+                        path.map(({ id, title }, index) => (
+                            <>
+                                {index > 0 && <i class="fa fa-fw fa-angle-right text-muted"></i>}
+                                <a href={`/${lang}/${id}/`} class="badge bg-warning">{title[lang]}</a>
+                            </>
+                        ))
+                    }
+                </h4>
+            </div>
+        </div>
+    </div>
+    <div class="search-item-container">
+        <div class="product">
+            <div class="product-detail">
+                <div class="product-image">
+                    <div class="product-main-image">
+                        <img
+                            src={data.image.src}
+                            width={data.image.width}
+                            height={data.image.height}
+                            alt={data.name[lang]}
+                            class="img-fluid"
+                        />
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-info-header">
+                        <h1 class="product-title">{data.name[lang]}</h1>
+                        <div class="product-category">
+                            {
+                                path.map(({ id, title }) => (
+                                    <>
+                                        <a href={`/${lang}/${id}/`}>{title[lang]}</a>{' '}
+                                    </>
+                                ))
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</Catalog>

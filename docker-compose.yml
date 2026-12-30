@@ -1,0 +1,17 @@
+# For local development only.
+
+services:
+    dnm-gr-astro:
+        container_name: dnm-gr-astro
+        hostname: dnm-gr-astro
+        image: node:26-alpine
+        # The `node` user has the ID 1000, so the new files belong to the host user.
+        user: node
+        working_dir: /app
+        volumes:
+            - .:/app
+        ports:
+            - "4331:4331"
+        # `.astro/dev.json` keeps the process ID of the last dev server. That ID
+        # is not correct in a new container, so remove the file first.
+        command: sh -c "npm install && rm -f .astro/dev.json && npm run dev"

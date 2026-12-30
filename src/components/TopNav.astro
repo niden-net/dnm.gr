@@ -1,0 +1,46 @@
+---
+import { languages, type Language } from '../data/language';
+
+interface Props {
+    lang: Language;
+    path: string;
+}
+
+const { lang, path } = Astro.props;
+const flags = {
+    el: { image: '/assets/img/flag/flag-greek.png', name: 'Ελληνικά' },
+    en: { image: '/assets/img/flag/flag-english.png', name: 'English' },
+};
+---
+
+<div id="top-nav" class="top-nav">
+    <div class="container">
+        <div class="collapse navbar-collapse">
+            <ul class="nav navbar-nav">
+                <li><a href="#">Τ: 2310 935176</a></li>
+                <li><a href="#">F: 2310 905132</a></li>
+                <li><a href="mailto:info@dnm.gr">info@dnm.gr</a></li>
+            </ul>
+            <ul class="nav navbar-nav navbar-end">
+                <li class="dropdown dropdown-hover">
+                    <a href={`/${lang}/${path}`} data-bs-toggle="dropdown">
+                        <img src={flags[lang].image} class="flag-img" alt="" />
+                        {flags[lang].name} <b class="caret"></b>
+                    </a>
+                    <ul class="dropdown-menu">
+                        {
+                            languages.toReversed().map((language) => (
+                                <li>
+                                    <a href={`/${language}/${path}`} class="dropdown-item">
+                                        <img src={flags[language].image} class="flag-img" alt="" />
+                                        {flags[language].name}
+                                    </a>
+                                </li>
+                            ))
+                        }
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

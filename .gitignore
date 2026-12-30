@@ -1,3 +1,6 @@
 _site/
 wget/
 Gemfile.lock
+dist/
+node_modules/
+.astro/

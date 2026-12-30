@@ -1,0 +1,56 @@
+---
+import { menuBelow } from '../data/categories';
+import type { Language } from '../data/language';
+
+interface Props {
+    lang: Language;
+    category: ReturnType<typeof menuBelow>[number];
+}
+
+const { lang, category } = Astro.props;
+---
+
+<a
+    class="nav-link dropdown-toggle"
+    href={`/${lang}/${category.id}/`}
+    role="button"
+    data-bs-toggle="dropdown"
+    aria-expanded="false"
+>
+    {category.menu[lang]}
+    <b class="caret"></b>
+    <span class="arrow top"></span>
+</a>
+<div class="dropdown-menu">
+    {
+        menuBelow(category.id).map((sub) => {
+            const items = menuBelow(sub.id);
+
+            return items.length ? (
+                <div class="dropdown dropend">
+                    <a
+                        class="dropdown-item dropdown-toggle"
+                        href={`/${lang}/${sub.id}/`}
+                        data-bs-toggle="dropdown"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                    >
+                        {sub.menu[lang]}
+                        <i class="fa fa-fw fa-angle-right text-muted"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        {items.map((item) => (
+                            <a class="dropdown-item" href={`/${lang}/${item.id}/`}>
+                                {item.menu[lang]}
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            ) : (
+                <a class="dropdown-item" href={`/${lang}/${sub.id}/`}>
+                    {sub.menu[lang]}
+                </a>
+            );
+        })
+    }
+</div>
